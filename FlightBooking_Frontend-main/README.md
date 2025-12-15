@@ -13,8 +13,6 @@ Prerequisites
 Steps 
 
 ```
-git clone https://github.com/saksham-0425/CHUBB_flight-booking-frontend
-cd CHUBB_flight-booking-frontend
 npm install
 ng serve
 ```

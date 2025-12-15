@@ -1,0 +1,112 @@
+.signin-bg {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.signin-card {
+  width: 360px;
+  padding: 35px;
+
+  background: #ffffff;
+  border-radius: 14px;
+
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.signin-card h2 {
+  color: #0f2027;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #34495e;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 10px;
+
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+
+  background-color: #ffffff;
+  color: #0f2027;
+  font-weight: 500;
+}
+
+.form-group label {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+
+  transform: translateY(-50%);
+  color: #2c5364;
+  font-size: 13px;
+  font-weight: 600;
+
+  background: #ffffff;
+  padding: 0 6px;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 11px;
+  color: #0f2027;
+}
+
+.error {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c0392b;
+  text-align: left;
+}
+
+.form-group input:focus {
+  border-color: #0f2027;
+  box-shadow: 0 0 0 2px rgba(15, 32, 39, 0.2);
+}
+
+.btn-login {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+
+  background: linear-gradient(90deg, #0f2027, #2c5364);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* Invalid field */
+input.ng-invalid.ng-touched {
+  border-color: #c0392b;
+}

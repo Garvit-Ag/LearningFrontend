@@ -1,0 +1,51 @@
+<div class="signin-bg">
+
+  <form #f="ngForm"
+        class="signin-card"
+        (ngSubmit)="onSignin(f)"
+        novalidate>
+
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to FlexiGo</p>
+
+    <!-- USERNAME -->
+    <div class="form-group">
+      <input type="text"
+             name="username"
+             [(ngModel)]="username"
+             #usernameRef="ngModel"
+             required
+             minlength="3" />
+      <label>Username</label>
+
+      <small class="error"
+        *ngIf="usernameRef.invalid && (usernameRef.touched || f.submitted)">
+        <span *ngIf="usernameRef.errors?.['required']">Username is required</span>
+        <span *ngIf="usernameRef.errors?.['minlength']">Min 3 characters</span>
+      </small>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="form-group">
+      <input type="password"
+             name="password"
+             [(ngModel)]="password"
+             #passwordRef="ngModel"
+             required
+             minlength="6" />
+      <label>Password</label>
+
+      <small class="error"
+        *ngIf="passwordRef.invalid && (passwordRef.touched || f.submitted)">
+        <span *ngIf="passwordRef.errors?.['required']">Password required</span>
+        <span *ngIf="passwordRef.errors?.['minlength']">Min 6 characters</span>
+      </small>
+    </div>
+
+    <button type="submit" class="btn-login">
+      Login
+    </button>
+
+  </form>
+
+</div>

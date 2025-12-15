@@ -1,0 +1,83 @@
+<form #f="ngForm"
+      class="register-card"
+      (ngSubmit)="onSignup(f)"
+      novalidate>
+
+  <h2>Create Account</h2>
+  <p class="subtitle">Join FlexiGo Booking System</p>
+
+  <!-- USERNAME -->
+  <div class="form-group">
+    <input type="text"
+           name="username"
+           [(ngModel)]="username"
+           #usernameRef="ngModel"
+           required
+           minlength="3" />
+    <label>Username</label>
+
+    <small class="error"
+      *ngIf="usernameRef.invalid && (usernameRef.touched || f.submitted)">
+      <span *ngIf="usernameRef.errors?.['required']">Username is required</span>
+      <span *ngIf="usernameRef.errors?.['minlength']">Min 3 characters</span>
+    </small>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="form-group">
+    <input type="email"
+           name="email"
+           [(ngModel)]="email"
+           #emailRef="ngModel"
+           required
+           pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org)$" />
+    <label>Email</label>
+
+    <small class="error"
+      *ngIf="emailRef.invalid && (emailRef.touched || f.submitted)">
+      <span *ngIf="emailRef.errors?.['required']">Email is required</span>
+      <span *ngIf="emailRef.errors?.['pattern']">Invalid email format</span>
+    </small>
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="form-group password-box">
+    <input type="password"
+           name="password"
+           [(ngModel)]="password"
+           #passwordRef="ngModel"
+           required
+           minlength="6" />
+    <label>Password</label>
+
+    <small class="error"
+      *ngIf="passwordRef.invalid && (passwordRef.touched || f.submitted)">
+      <span *ngIf="passwordRef.errors?.['required']">Password required</span>
+      <span *ngIf="passwordRef.errors?.['minlength']">Min 6 characters</span>
+    </small>
+  </div>
+
+  <!-- ROLE -->
+  <div class="form-group">
+    <select name="role"
+            [(ngModel)]="role"
+            #roleRef="ngModel"
+            required>
+      <option value="" disabled selected hidden></option>
+      <option value="USER">User</option>
+      <option value="ADMIN">Admin</option>
+    </select>
+    <label>Role</label>
+
+    <small class="error"
+      *ngIf="roleRef.invalid && (roleRef.touched || f.submitted)">
+      Role is required
+    </small>
+  </div>
+
+  <!-- SUBMIT -->
+  <button type="submit" class="btn-register">
+    Register
+  </button>
+
+</form>

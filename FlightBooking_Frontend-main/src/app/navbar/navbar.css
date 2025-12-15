@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.custom-navbar {
+  height: 70px;
+  width: 100%;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 42px;
+  width: auto;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-btn {
+  padding: 8px 18px;
+  border-radius: 25px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.nav-btn.primary {
+  background-color: #28a745;
+}
+
+.nav-btn.primary:hover {
+  background-color: #218838;
+}
+
+.nav-btn.outline {
+  border: 2px solid #ffffff;
+}
+
+.nav-btn.outline:hover {
+  background-color: #ffffff;
+  color: #2c5364;
+}
+
+.profile-icon {
+  height: 38px;
+  width: 38px;
+
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.profile-icon:hover {
+  transform: scale(1.1);
+}

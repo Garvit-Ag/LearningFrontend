@@ -1,5 +1,6 @@
 <div class="search-page">
 
+  <!-- HEADER -->
   <div class="page-header">
     <h1>Search Flights</h1>
     <p>Find the best flights for your journey</p>
@@ -7,33 +8,39 @@
 
   <div class="search-layout">
 
+    <!-- FILTERS -->
     <aside class="filters">
-
       <h2>Your Search</h2>
 
       <form [formGroup]="searchForm" (ngSubmit)="searchFlights()">
 
-        <label>From</label>
-        <select formControlName="origin">
-          <option value="" disabled selected>Select Origin</option>
-          <option *ngFor="let airport of airports" [value]="airport.code">
-            {{ airport.name }} ({{ airport.code }})
-          </option>
-        </select>
+        <div class="form-group">
+          <label>From</label>
+          <select formControlName="origin">
+            <option value="" disabled selected>Select Origin</option>
+            <option *ngFor="let airport of airports" [value]="airport.code">
+              {{ airport.name }} ({{ airport.code }})
+            </option>
+          </select>
+        </div>
 
-        <label>To</label>
-        <select formControlName="destination">
-          <option value="" disabled selected>Select Destination</option>
-          <option
-            *ngFor="let airport of airports"
-            [value]="airport.code"
-            [disabled]="isDestinationDisabled(airport.code)">
-            {{ airport.name }} ({{ airport.code }})
-          </option>
-        </select>
+        <div class="form-group">
+          <label>To</label>
+          <select formControlName="destination">
+            <option value="" disabled selected>Select Destination</option>
+            <option
+              *ngFor="let airport of airports"
+              [value]="airport.code"
+              [disabled]="isDestinationDisabled(airport.code)">
+              {{ airport.name }} ({{ airport.code }})
+            </option>
+          </select>
+        </div>
 
-        <label>Travel Date</label>
-        <input type="date" formControlName="travelDate" [min]="minDate" />
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date" formControlName="travelDate" [min]="minDate" />
+        </div>
 
         <button type="submit" [disabled]="searchForm.invalid || loading">
           {{ loading ? 'Searching…' : 'Search Flights' }}
@@ -46,6 +53,7 @@
       </form>
     </aside>
 
+    <!-- RESULTS -->
     <main class="results">
 
       <h2>Available Flights</h2>
@@ -66,8 +74,8 @@
             </div>
 
             <div class="route">
-              ✈
-              <span>{{ flight.duration || '2h 10m' }}</span>
+              <span class="plane">✈</span>
+              <span class="duration">{{ flight.duration || '2h 10m' }}</span>
             </div>
 
             <div>

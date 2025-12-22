@@ -1,108 +1,66 @@
 .auth-page {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 70px);
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 40px;
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
 }
 
+/* CARD */
 .auth-card {
-  width: 100%;
-  max-width: 1000px;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  background: white;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 34px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
 }
 
-
-.auth-left {
-  padding: 50px;
-  background:
-    linear-gradient(rgba(15, 42, 68, 0.65),
-      rgba(15, 42, 68, 0.65)),
-    url('../../../assets/bg-flight.jpg') center / cover no-repeat;
-  color: #f8fafc;
+/* HEADER */
+.auth-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 6px;
 }
 
-.auth-left h1 {
-  font-size: 36px;
-  margin-bottom: 20px;
-  font-weight: 700;
-  color: white;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-}
-
-.auth-left p {
-  font-size: 15px;
-  color: #e5e7eb;
-  max-width: 380px;
-}
-
-.auth-right {
-  padding: 50px 45px;
-  background: white;
-}
-
-.auth-right h2 {
-  font-size: 26px;
-  margin-bottom: 30px;
-  color: var(--color-text);
-}
-
-.auth-right label {
-  display: block;
-  margin-top: 18px;
+.auth-header p {
   font-size: 14px;
-  color: var(--color-text-light);
-  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 28px;
 }
 
-.auth-right input {
-  width: 100%;
+/* FORM */
+.form-control {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* BUTTON */
+.btn-primary {
+  border-radius: 999px;
   padding: 12px;
-  margin-top: 6px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.auth-right input:focus {
-  outline: none;
-  border-color: var(--color-primary-light);
-  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
-}
-
-
-button {
-  width: 100%;
-  margin-top: 30px;
-  padding: 14px;
-  border-radius: var(--radius-md);
+  font-weight: 700;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
   border: none;
-  background: linear-gradient(135deg, #f97316, #fb7185);
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.3s ease, box-shadow 0.3s ease;
 }
 
-button:hover {
+.btn-primary:hover {
   opacity: 0.95;
-  box-shadow: 0 4px 15px rgba(251, 113, 133, 0.5);
 }
 
+/* ERRORS & MESSAGE */
 .error {
-  font-size: 12px;
-  color: var(--color-danger);
-  margin-top: 4px;
   display: block;
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 4px;
 }
 
 .message {
+  margin-top: 16px;
   text-align: center;
-  margin-top: 18px;
-  color: var(--color-success);
+  font-size: 14px;
+  color: #16a34a;
 }

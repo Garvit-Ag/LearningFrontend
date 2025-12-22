@@ -1,66 +1,92 @@
 <div class="auth-page">
 
-  <div class="auth-card">
+  <div class="container">
+    <div class="row justify-content-center">
 
-    <div class="auth-left">
-      <h1>Create Your Account</h1>
-      <p>
-        Join us to discover amazing destinations,
-        book flights effortlessly, and plan journeys
-        you’ll never forget.
-      </p>
+      <div class="col-12 col-md-7 col-lg-5">
+
+        <div class="auth-card">
+
+          <div class="auth-header text-center">
+            <h1>Create Account</h1>
+            <p>Join FlexiGo and start planning your next journey</p>
+          </div>
+
+          <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+            <div class="form-floating mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="username"
+                placeholder="Your name"
+                formControlName="username" />
+              <label for="username">Full Name</label>
+
+              <small class="error"
+                *ngIf="registerForm.get('username')?.touched &&
+                       registerForm.get('username')?.hasError('required')">
+                Name is required
+              </small>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                placeholder="name@example.com"
+                formControlName="email" />
+              <label for="email">Email address</label>
+
+              <small class="error"
+                *ngIf="registerForm.get('email')?.touched &&
+                       registerForm.get('email')?.hasError('required')">
+                Email is required
+              </small>
+
+              <small class="error"
+                *ngIf="registerForm.get('email')?.touched &&
+                       registerForm.get('email')?.hasError('email')">
+                Enter a valid email address
+              </small>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                placeholder="Password"
+                formControlName="password" />
+              <label for="password">Password</label>
+
+              <small class="error"
+                *ngIf="registerForm.get('password')?.touched &&
+                       registerForm.get('password')?.hasError('required')">
+                Password is required
+              </small>
+
+              <small class="error"
+                *ngIf="registerForm.get('password')?.touched &&
+                       registerForm.get('password')?.hasError('minlength')">
+                Password must be at least 6 characters
+              </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              Create Account
+            </button>
+
+          </form>
+
+          <p class="message" *ngIf="message">{{ message }}</p>
+
+        </div>
+
+      </div>
+
     </div>
-
-    <div class="auth-right">
-
-      <h2>Register</h2>
-
-      <form [formGroup]="registerForm" (ngSubmit)="register()">
-
-        <label>Name</label>
-        <input type="text" formControlName="username" />
-
-        <small class="error" *ngIf="registerForm.get('username')?.touched &&
-                 registerForm.get('username')?.hasError('required')">
-          Name is required
-        </small>
-
-        <label>Email</label>
-        <input type="email" formControlName="email" />
-
-        <small class="error" *ngIf="registerForm.get('email')?.touched &&
-                 registerForm.get('email')?.hasError('required')">
-          Email is required
-        </small>
-
-        <small class="error" *ngIf="registerForm.get('email')?.touched &&
-                 registerForm.get('email')?.hasError('email')">
-          Enter a valid email address
-        </small>
-
-        <label>Password</label>
-        <input type="password" formControlName="password" />
-
-        <small class="error" *ngIf="registerForm.get('password')?.touched &&
-                 registerForm.get('password')?.hasError('required')">
-          Password is required
-        </small>
-
-        <small class="error" *ngIf="registerForm.get('password')?.touched &&
-                 registerForm.get('password')?.hasError('minlength')">
-          Password must be at least 6 characters
-        </small>
-
-        <button type="submit">
-          Create Account
-        </button>
-
-      </form>
-
-      <p class="message">{{ message }}</p>
-
-    </div>
-
   </div>
 
 </div>

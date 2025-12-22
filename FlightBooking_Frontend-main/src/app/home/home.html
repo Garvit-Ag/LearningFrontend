@@ -1,48 +1,100 @@
-<div class="home-container">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<div class="home">
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-overlay"></div>
+    <div class="hero-bg"></div>
 
-    <div class="hero-inner">
-      <div class="hero-card">
-        <h1>Book Flights with Confidence</h1>
-        <p>
-          Compare fares, choose the best routes, and book your journey in minutes.
-        </p>
+    <div class="container hero-wrapper">
+      <div class="row align-items-center gy-5">
+        
+        <div class="col-lg-7 hero-text">
+          <span class="badge-soft">✈️ Trusted Flight Booking</span>
 
-        <button class="primary-btn" routerLink="/search">
-          Search Flights
-        </button>
+          <h1>
+            Fly Smarter.<br />
+            Travel Better.
+          </h1>
+
+          <p>
+            Compare airlines, discover deals, and book your next journey with
+            complete confidence.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-btn" routerLink="/search">
+              Search Flights
+            </button>
+            <button class="secondary-btn">
+              View Deals
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-card">
+            <h3>Why FlexiGo?</h3>
+            <div class="stats">
+              <div>
+                <strong>500+</strong>
+                <span>Routes</span>
+              </div>
+              <div>
+                <strong>1M+</strong>
+                <span>Bookings</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
+  <!-- FEATURES -->
   <section class="features">
-    <h2>Why Choose FlyHigh?</h2>
+    <div class="container">
+      <h2>Why Choose FlexiGo</h2>
+      <p class="features-sub">
+        Everything you need for a fast, secure, and stress-free booking experience
+      </p>
 
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="icon">✈️</div>
-        <h3>Wide Destinations</h3>
-        <p>Fly to hundreds of locations worldwide.</p>
-      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon">🌍</div>
+            <h3>Global Reach</h3>
+            <p>Fly to domestic and international destinations worldwide.</p>
+          </div>
+        </div>
 
-      <div class="feature-card">
-        <div class="icon">💰</div>
-        <h3>Best Prices</h3>
-        <p>Transparent pricing with no hidden charges.</p>
-      </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon">💳</div>
+            <h3>Transparent Pricing</h3>
+            <p>Real-time fares with zero hidden charges.</p>
+          </div>
+        </div>
 
-      <div class="feature-card">
-        <div class="icon">⏱</div>
-        <h3>Fast Booking</h3>
-        <p>Book tickets in seconds.</p>
-      </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h3>Fast Booking</h3>
+            <p>Book your flight in seconds, not minutes.</p>
+          </div>
+        </div>
 
-      <div class="feature-card">
-        <div class="icon">🔐</div>
-        <h3>Secure Payments</h3>
-        <p>Safe and secure transactions.</p>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h3>Secure Payments</h3>
+            <p>Your transactions are always encrypted and safe.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>

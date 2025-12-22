@@ -2,11 +2,12 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
-    "flightbooking_frontend": {
+    "flight-booking-ui": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "flightbooking_frontend:build:production"
+              "buildTarget": "flight-booking-ui:build:production"
             },
             "development": {
-              "buildTarget": "flightbooking_frontend:build:development"
+              "buildTarget": "flight-booking-ui:build:development"
             }
           },
           "defaultConfiguration": "development"

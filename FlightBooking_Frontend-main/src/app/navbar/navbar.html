@@ -1,35 +1,64 @@
-<nav class="custom-navbar">
-
-  <div class="logo">
-    <img src="assets/FlexiGoLogo.png" alt="App logo">
-    <h2>FlexiGo Booking System</h2>
-  </div>
+<nav class="navbar">
+  <div class="logo">Fly High</div>
 
   <ul class="nav-links">
 
     <li>
-      <a routerLink="/" routerLinkActive="active" class="nav-btn">Home</a>
-    </li>
-
-    <li>
-      <a routerLink="/register" routerLinkActive="active" class="nav-btn outline">
-        Register
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Home
       </a>
     </li>
 
     <li>
-      <a routerLink="/login" routerLinkActive="active" class="nav-btn primary">
+      <a routerLink="/search" routerLinkActive="active">
+        Search Flights
+      </a>
+    </li>
+
+    <li *ngIf="isLoggedIn">
+      <a routerLink="/bookings" routerLinkActive="active">
+        Bookings
+      </a>
+    </li>
+<li *ngIf="isLoggedIn">
+  <a routerLink="/profile" routerLinkActive="active">
+    Profile
+  </a>
+</li>
+
+    <li *ngIf="isLoggedIn && isAdmin">
+      <a routerLink="/admin/add-flight" routerLinkActive="active">
+        Add Flight
+      </a>
+    </li>
+
+    <!-- AUTH -->
+    <li *ngIf="!isLoggedIn">
+      <a routerLink="/login" routerLinkActive="active">
         Login
       </a>
     </li>
 
-    <li>
-      <img src="assets/person_11081570.png"
-           class="profile-icon"
-           routerLink="/profile"
-           alt="Profile">
+    <li *ngIf="!isLoggedIn">
+      <a routerLink="/register" routerLinkActive="active">
+        Register
+      </a>
+    </li>
+
+    <li *ngIf="isLoggedIn">
+      <button class="nav-link" (click)="openLogoutDialog()">
+        Sign Out
+      </button>
     </li>
 
   </ul>
-
 </nav>
+
+<app-logout
+  *ngIf="showLogoutDialog"
+  (confirm)="confirmLogout()"
+  (cancel)="cancelLogout()">
+</app-logout>

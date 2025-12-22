@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FlightSearch } from './flight-search';
+import { AddFlight } from './add-flight';
 
-describe('FlightSearch', () => {
-  let component: FlightSearch;
-  let fixture: ComponentFixture<FlightSearch>;
+describe('AddFlight', () => {
+  let component: AddFlight;
+  let fixture: ComponentFixture<AddFlight>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FlightSearch]
+      imports: [AddFlight]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FlightSearch);
+    fixture = TestBed.createComponent(AddFlight);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

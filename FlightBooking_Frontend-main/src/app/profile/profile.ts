@@ -1,41 +1,117 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { Auth } from '../services/auth';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-profile',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
-export class Profile implements OnInit {
+export class Profile {
+  activeSection: 'profile' | 'password' = 'profile';
 
-  username: string = 'Not logged in';
-  role: string = 'USER';
+  passwordForm: FormGroup;
+  loading = false;
+  successMessage = '';
+  errorMessage = '';
+  email: string | null = '';
 
-  constructor(
-    private auth: Auth,
-    private router: Router
-  ) {}
+  constructor(private fb: FormBuilder, private http: HttpClient) {
+    this.passwordForm = this.fb.group(
+      {
+        oldPassword: ['', Validators.required],
+        newPassword: ['', [Validators.required, Validators.minLength(8)]],
+        confirmPassword: ['', Validators.required],
+      },
+      { validators: this.passwordMatchValidator }
+    );
 
-  ngOnInit(): void {
-    const token = localStorage.getItem('token');
+    this.loadUserDetails();
+  }
 
-    if (token) {
-      const payload = JSON.parse(atob(token.split('.')[1]));
+  passwordMatchValidator = (form: FormGroup) => {
+    const newPassword = form.get('newPassword');
+    const confirmPassword = form.get('confirmPassword');
 
-      this.username = payload.sub;
+    if (!newPassword || !confirmPassword) return null;
 
+    if (
+      confirmPassword.errors &&
+      !confirmPassword.errors['passwordMismatch']
+    ) {
+      return null;
+    }
 
-      if (payload.roles && payload.roles.length > 0) {
-        this.role = payload.roles[0].replace('ROLE_', '');
-      }else{
-        this.role = 'USER';
+    if (newPassword.value !== confirmPassword.value) {
+      confirmPassword.setErrors({ passwordMismatch: true });
+    } else {
+      confirmPassword.setErrors(null);
+    }
+
+    return null;
+  };
+
+  loadUserDetails() {
+    this.email = localStorage.getItem('email');
+
+    if (!this.email) {
+      const token = localStorage.getItem('token');
+      if (token) {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        this.email = payload.sub || payload.email || '';
       }
     }
   }
 
-  logout() {
-    this.auth.logout();
-    this.router.navigate(['/login']);
+  changePassword() {
+    if (this.passwordForm.invalid) {
+      this.passwordForm.markAllAsTouched();
+      return;
+    }
+
+    this.loading = true;
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    const payload = {
+      currentPassword: this.passwordForm.value.oldPassword,
+      newPassword: this.passwordForm.value.newPassword,
+    };
+
+    const token = localStorage.getItem('token');
+
+    this.http
+      .put(
+        'http://localhost:8087/auth-service/auth/change-password',
+        payload,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          responseType: 'text', 
+        }
+      )
+      .pipe(
+        finalize(() => {
+          this.loading = false; 
+        })
+      )
+      .subscribe({
+        next: (response: string) => {
+          this.successMessage = response;
+          this.passwordForm.reset();
+        },
+        error: (err) => {
+          this.errorMessage =
+            err?.error || 'Failed to update password.';
+        },
+      });
   }
 }

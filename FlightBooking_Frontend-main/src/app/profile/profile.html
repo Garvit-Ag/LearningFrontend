@@ -1,14 +1,85 @@
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-<div class="profile-container">
-  <h2>Profile</h2>
+<div class="account-page">
 
-  <p>
-    <strong>Username:</strong> {{ username }}
-  </p>
+  <aside class="sidebar">
+    <h3 class="sidebar-title">My Account</h3>
 
-    <p>
-    <strong>Role:</strong> {{ role }}
-  </p>
+    <ul class="menu">
+      <li
+        [class.active]="activeSection === 'profile'"
+        (click)="activeSection = 'profile'"
+      >
+        My Profile
+      </li>
 
-  <button class="btn-danger" (click)="logout()">Logout</button>
+      <li
+        [class.active]="activeSection === 'password'"
+        (click)="activeSection = 'password'"
+      >
+        Change Password
+      </li>
+
+      <li class="disabled">Logged In Devices</li>
+      <li class="disabled">Security</li>
+      <li class="logout">Logout</li>
+    </ul>
+  </aside>
+
+  <section class="content">
+
+    <div *ngIf="activeSection === 'profile'" class="card">
+      <h2>My Profile</h2>
+
+      <div class="info-row">
+        <span>Email</span>
+        <strong>{{ email || '—' }}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Role</span>
+        <strong>USER</strong>
+      </div>
+
+      <p class="hint">
+      </p>
+    </div>
+
+    <div *ngIf="activeSection === 'password'" class="card">
+      <h2>Change Password</h2>
+
+      <div class="success" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+
+        <label>Current Password</label>
+        <input type="password" formControlName="oldPassword" />
+
+        <label>New Password</label>
+        <input type="password" formControlName="newPassword" />
+
+        <label>Confirm New Password</label>
+        <input type="password" formControlName="confirmPassword" />
+
+        <div
+          class="error"
+          *ngIf="
+            passwordForm.get('confirmPassword')?.touched &&
+            passwordForm.get('confirmPassword')?.errors?.['passwordMismatch']
+          "
+        >
+          New password and confirm password do not match.
+        </div>
+
+        <button type="submit" [disabled]="loading || passwordForm.invalid">
+          {{ loading ? 'Updating...' : 'Update Password' }}
+        </button>
+      </form>
+    </div>
+
+  </section>
 </div>

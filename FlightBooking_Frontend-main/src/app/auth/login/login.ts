@@ -1,49 +1,58 @@
-import { Component } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
-import { Auth } from '../../services/auth';
-import { Router } from '@angular/router';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormGroup
+} from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, CommonModule],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class Login {
 
-  username = '';
-  password = '';
+  message = '';
+  loginForm: FormGroup;
 
   constructor(
+    private fb: FormBuilder,
     private auth: Auth,
-    private router: Router
-  ) {}
+    private cdr: ChangeDetectorRef
+  ) {
+    this.loginForm = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', Validators.required]
+    });
+  }
 
-  onSignin(form: NgForm) {
-
-    // FORM VALIDATION CHECK
-    if (form.invalid) {
-      alert('Please follow proper validations');
+  login() {
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
       return;
     }
 
     const payload = {
-      username: this.username,
-      password: this.password
+      email: this.loginForm.value.email,
+      password: this.loginForm.value.password
     };
 
-    this.auth.login(payload).subscribe({
-      next: (res: any) => {
-        console.log('Login success', res);
-
-        localStorage.setItem('token', res.token);
-        alert('Login successful');
-
-        this.router.navigate(['/']);
+    this.auth.signin(payload).subscribe({
+      next: (res) => {
+        console.log('LOGIN RESPONSE', res);
+        this.auth.saveToken(res.token);
+        this.message = 'Login successful';
+        this.cdr.detectChanges();
       },
-      error: () => {
-        alert('Invalid username or password');
+      error: (err) => {
+        console.error('LOGIN ERROR', err);
+        this.message = 'Invalid credentials';
+        this.cdr.detectChanges();
       }
     });
   }

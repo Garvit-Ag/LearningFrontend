@@ -1,51 +1,45 @@
-<div class="signin-bg">
+<div class="auth-page">
 
-  <form #f="ngForm"
-        class="signin-card"
-        (ngSubmit)="onSignin(f)"
-        novalidate>
-
-    <h2>Welcome Back</h2>
-    <p class="subtitle">Login to FlexiGo</p>
-
-    <!-- USERNAME -->
-    <div class="form-group">
-      <input type="text"
-             name="username"
-             [(ngModel)]="username"
-             #usernameRef="ngModel"
-             required
-             minlength="3" />
-      <label>Username</label>
-
-      <small class="error"
-        *ngIf="usernameRef.invalid && (usernameRef.touched || f.submitted)">
-        <span *ngIf="usernameRef.errors?.['required']">Username is required</span>
-        <span *ngIf="usernameRef.errors?.['minlength']">Min 3 characters</span>
-      </small>
+  <div class="auth-card">
+    <div class="auth-left">
+      <h1>Your Gateway to<br />Unforgettable Journeys</h1>
+      <p>
+        Discover flights, plan trips, and explore destinations —
+        all in one place.
+      </p>
     </div>
 
-    <!-- PASSWORD -->
-    <div class="form-group">
-      <input type="password"
-             name="password"
-             [(ngModel)]="password"
-             #passwordRef="ngModel"
-             required
-             minlength="6" />
-      <label>Password</label>
+    <div class="auth-right">
 
-      <small class="error"
-        *ngIf="passwordRef.invalid && (passwordRef.touched || f.submitted)">
-        <span *ngIf="passwordRef.errors?.['required']">Password required</span>
-        <span *ngIf="passwordRef.errors?.['minlength']">Min 6 characters</span>
-      </small>
+      <h2>Login</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+
+        <small class="error" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+          Enter a valid email
+        </small>
+
+        <label>Password</label>
+        <input type="password" formControlName="password" />
+
+
+        <small class="error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Password is required
+        </small>
+
+        <button type="submit">
+          Login – Continue Exploring
+        </button>
+
+      </form>
+
+      <p class="message">{{ message }}</p>
+
     </div>
 
-    <button type="submit" class="btn-login">
-      Login
-    </button>
-
-  </form>
+  </div>
 
 </div>

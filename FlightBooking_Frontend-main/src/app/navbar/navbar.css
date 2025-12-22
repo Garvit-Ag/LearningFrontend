@@ -1,68 +1,87 @@
-.navbar {
+/* NAVBAR WRAPPER */
+.fly-navbar {
   height: 70px;
-  background-color: #0b3575;
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+
+  background: linear-gradient(
+    120deg,
+    rgba(2, 6, 23, 0.85),
+    rgba(30, 58, 138, 0.85)
+  );
+
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  padding: 0 28px;
+}
+
+/* LOGO WRAPPER */
+.logo {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-}
-
-.logo {
+  gap: 10px;
   font-size: 22px;
-  font-weight: bold;
-  color: #fff;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.4px;
 }
 
+/* LOGO IMAGE */
+.logo img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+
+/* LINKS */
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 22px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   align-items: center;
 }
 
+/* LINKS + BUTTON BASE */
 .nav-links a,
-.nav-links .nav-link {
+.logout-btn {
   position: relative;
-  background: none;
+  background: transparent;
   border: none;
-  color: #fff;
+  color: #e5e7eb;
   font-weight: 500;
-  font-size: inherit;
-  font-family: inherit;
-  padding: 6px 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
   cursor: pointer;
-  white-space: nowrap;
   text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
 }
 
+/* HOVER */
 .nav-links a:hover,
-.nav-links .nav-link:hover {
-  opacity: 0.85;
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
-.nav-links a.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 2px;
-  background-color: #ffc107;
+/* ACTIVE LINK */
+.nav-links a.active {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
 }
 
-.nav-links .nav-link:hover::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 2px;
-  background-color: #ffc107;
+/* LOGOUT SPECIAL */
+.logout-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fecaca;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
 }

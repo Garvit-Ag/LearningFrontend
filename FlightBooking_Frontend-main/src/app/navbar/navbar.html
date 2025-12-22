@@ -1,60 +1,71 @@
-<nav class="navbar">
-  <div class="logo">Fly High</div>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<nav class="navbar navbar-expand-lg fly-navbar">
+  <div class="container-fluid">
 
-  <ul class="nav-links">
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="/images/FlexiGoLogo.png" alt="FlexiGo Logo" />
+      <span>FlexiGo</span>
+    </div>
 
-    <li>
-      <a
-        routerLink="/"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }">
-        Home
-      </a>
-    </li>
+    <!-- LINKS -->
+    <ul class="nav-links">
 
-    <li>
-      <a routerLink="/search" routerLinkActive="active">
-        Search Flights
-      </a>
-    </li>
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }">
+          Home
+        </a>
+      </li>
 
-    <li *ngIf="isLoggedIn">
-      <a routerLink="/bookings" routerLinkActive="active">
-        Bookings
-      </a>
-    </li>
-<li *ngIf="isLoggedIn">
-  <a routerLink="/profile" routerLinkActive="active">
-    Profile
-  </a>
-</li>
+      <li>
+        <a routerLink="/search" routerLinkActive="active">
+          Search Flights
+        </a>
+      </li>
 
-    <li *ngIf="isLoggedIn && isAdmin">
-      <a routerLink="/admin/add-flight" routerLinkActive="active">
-        Add Flight
-      </a>
-    </li>
+      <li *ngIf="isLoggedIn">
+        <a routerLink="/bookings" routerLinkActive="active">
+          Bookings
+        </a>
+      </li>
 
-    <!-- AUTH -->
-    <li *ngIf="!isLoggedIn">
-      <a routerLink="/login" routerLinkActive="active">
-        Login
-      </a>
-    </li>
+      <li *ngIf="isLoggedIn">
+        <a routerLink="/profile" routerLinkActive="active">
+          Profile
+        </a>
+      </li>
 
-    <li *ngIf="!isLoggedIn">
-      <a routerLink="/register" routerLinkActive="active">
-        Register
-      </a>
-    </li>
+      <li *ngIf="isLoggedIn && isAdmin">
+        <a routerLink="/admin/add-flight" routerLinkActive="active">
+          Add Flight
+        </a>
+      </li>
 
-    <li *ngIf="isLoggedIn">
-      <button class="nav-link" (click)="openLogoutDialog()">
-        Sign Out
-      </button>
-    </li>
+      <!-- AUTH -->
+      <li *ngIf="!isLoggedIn">
+        <a routerLink="/login" routerLinkActive="active">
+          Login
+        </a>
+      </li>
 
-  </ul>
+      <li *ngIf="!isLoggedIn">
+        <a routerLink="/register" routerLinkActive="active">
+          Register
+        </a>
+      </li>
+
+      <li *ngIf="isLoggedIn">
+        <button class="logout-btn" (click)="openLogoutDialog()">
+          Sign Out
+        </button>
+      </li>
+
+    </ul>
+
+  </div>
 </nav>
 
 <app-logout
